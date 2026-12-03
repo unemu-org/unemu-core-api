@@ -2,14 +2,12 @@
 
 A core and a front end name the crate the same way: by the git URL and the
 exact commit of a release tag. Contract 0.7 keeps exact git pins; registry
-SemVer requirements are planned for 1.0. The 0.7.0 source is unreleased;
-replace the examples' placeholders with the full reviewed 40-hex commit
-before use. No tag or release is part of this preparation. See the
+SemVer requirements are planned for 1.0. See the
 [0.7 migration guide](migration-0.7.md) for coordinated consumer changes and
 the earlier migration guides when starting before 0.6.
 
 ```toml
-unemu-core-api = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<reviewed 40-hex commit>" }
+unemu-core-api = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<commit of the release>" }
 ```
 
 - An exact revision, never a branch and never a tag name: a tag can be
@@ -41,7 +39,7 @@ crate of this repository, is those objects over host files:
   by the same URL and revision as the contract:
 
   ```toml
-  unemu-core-files = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<same reviewed 40-hex commit>" }
+  unemu-core-files = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<commit of the release>" }
   ```
 
 - **Who never links it:** a core library. A core takes the objects the
@@ -90,7 +88,7 @@ For scripted dispatch tests, opt into the companion's independent
 
 ```toml
 [dev-dependencies]
-unemu-core-files = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<same reviewed 40-hex commit>", features = ["test-support"] }
+unemu-core-files = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<commit of the release>", features = ["test-support"] }
 ```
 
 This feature exposes only `ScriptedCommandLine` and `CommandCall`.

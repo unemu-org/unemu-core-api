@@ -38,14 +38,11 @@ core and a front end must do.
 
 ## Depending on it
 
-Pin the commit of a release tag, as an exact revision. Contract 0.7.0 is
-currently unreleased: replace the placeholder below with the full reviewed
-40-hex commit when coordinating the migration. No 0.7 tag or release is
-created by this change; the last release pin is recorded in the changelog.
+Pin the commit of a release tag, as an exact revision:
 
 ```toml
-# Replace the placeholder before using this dependency.
-unemu-core-api = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<reviewed 40-hex commit>" }
+# The contract between front ends and cores, at the commit of release v0.7.0.
+unemu-core-api = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<commit of the release>" }
 ```
 
 Never a branch, never a tag name, never a `path` dependency and never a
@@ -68,7 +65,7 @@ in memory. Enable it for a core's or a front end's tests only:
 
 ```toml
 [dev-dependencies]
-unemu-core-api = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<same reviewed 40-hex commit>", features = ["test-support"] }
+unemu-core-api = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<commit of the release>", features = ["test-support"] }
 ```
 
 ## Storage and content over host files
@@ -86,7 +83,7 @@ and Windows. It is versioned with the contract and pinned at the same
 revision:
 
 ```toml
-unemu-core-files = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<same reviewed 40-hex commit>" }
+unemu-core-files = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<commit of the release>" }
 ```
 
 ## Optional core command lines
@@ -129,7 +126,7 @@ describe provider and composition duties.
 - [`docs/migration-0.4.md`](docs/migration-0.4.md): the consumer migration index.
 - [`docs/migration-0.5.md`](docs/migration-0.5.md): additive offline media and export.
 - [`docs/migration-0.6.md`](docs/migration-0.6.md): explicit content bindings.
-- [`docs/migration-0.7.md`](docs/migration-0.7.md): optional core command lines (unreleased).
+- [`docs/migration-0.7.md`](docs/migration-0.7.md): optional core command lines.
 - [`docs/libretro.md`](docs/libretro.md): the accepted extension plan after 1.0.
 
 ## Building

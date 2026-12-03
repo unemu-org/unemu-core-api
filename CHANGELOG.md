@@ -5,9 +5,9 @@ or **added**. Every release names the commit a consumer pins
 ([`docs/embedding.md`](docs/embedding.md)); the version rules are in
 [`docs/versioning.md`](docs/versioning.md).
 
-## 0.7.0 — unreleased — contract 0.7
+## 0.7.0 — 2026-12-03 — contract 0.7
 
-Commit to pin: pending review; this change does not tag or release either package.
+Commit to pin: `<commit of the release>`
 
 - **breaking** CONTRACT is 0.7 and both packages are 0.7.0. Before 1.0,
   front ends drive only cores stating the same minor. Coordinate exact git

@@ -2,8 +2,8 @@
 
 Status: accepted, 2026-12-03. Intended contract: 0.7.
 
-The shared API is implemented in this repository. Consumer migration remains
-separate work; this change does not tag or release either package.
+The shared API is implemented in this repository and released in 0.7.0.
+Consumer migration is separate work in each consumer.
 
 ## Context
 

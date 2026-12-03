@@ -6,10 +6,9 @@ or description gains a duty. Both packages are 0.7.0 and CONTRACT is 0.7.
 Before 1.0, `ContractVersion::drives` still requires equal minors, so all
 consumers coordinate even when they offer no commands.
 
-This source is unreleased. No tag, release or downstream edit is part of this
-change. After review, use the actual full reviewed commit for all contract
-pins and update consumer lockfiles; do not use a branch, a movable tag or an
-invented release revision. See [embedding](embedding.md) for local overrides
+Pin every contract dependency to the commit of the v0.7.0 release tag and
+update consumer lockfiles; never a branch, a tag name or a path. See
+[embedding](embedding.md) for the pin, local overrides
 and the one-copy rule. A core states literal `ContractVersion::new(0, 7)`,
 never the resolved CONTRACT constant. Earlier migration guides still apply
 when starting before 0.6.

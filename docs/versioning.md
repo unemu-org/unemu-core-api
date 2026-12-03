@@ -1,9 +1,8 @@
 # Versioning
 
-The package version is the contract's: the unreleased `0.7.0` source defines
+The package version is the contract's: release `0.7.0` is
 `CONTRACT` 0.7, and `MAJOR.MINOR` of every release equals the
 `ContractVersion` it defines. Both workspace packages release together.
-Updating these versions does not itself tag, publish or release either package.
 
 ## Before 1.0
 

@@ -7,7 +7,7 @@ or **added**. Every release names the commit a consumer pins
 
 ## 0.7.0 — 2026-12-03 — contract 0.7
 
-Commit to pin: `<commit of the release>`
+Commit to pin: `12a8b61cebf5374173de842cf6673629621204d1`
 
 - **breaking** CONTRACT is 0.7 and both packages are 0.7.0. Before 1.0,
   front ends drive only cores stating the same minor. Coordinate exact git

@@ -42,7 +42,7 @@ Pin the commit of a release tag, as an exact revision:
 
 ```toml
 # The contract between front ends and cores, at the commit of release v0.7.0.
-unemu-core-api = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<commit of the release>" }
+unemu-core-api = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "12a8b61cebf5374173de842cf6673629621204d1" }
 ```
 
 Never a branch, never a tag name, never a `path` dependency and never a
@@ -65,7 +65,7 @@ in memory. Enable it for a core's or a front end's tests only:
 
 ```toml
 [dev-dependencies]
-unemu-core-api = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<commit of the release>", features = ["test-support"] }
+unemu-core-api = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "12a8b61cebf5374173de842cf6673629621204d1", features = ["test-support"] }
 ```
 
 ## Storage and content over host files
@@ -83,7 +83,7 @@ and Windows. It is versioned with the contract and pinned at the same
 revision:
 
 ```toml
-unemu-core-files = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<commit of the release>" }
+unemu-core-files = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "12a8b61cebf5374173de842cf6673629621204d1" }
 ```
 
 ## Optional core command lines

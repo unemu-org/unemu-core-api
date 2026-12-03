@@ -7,7 +7,7 @@ SemVer requirements are planned for 1.0. See the
 the earlier migration guides when starting before 0.6.
 
 ```toml
-unemu-core-api = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<commit of the release>" }
+unemu-core-api = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "12a8b61cebf5374173de842cf6673629621204d1" }
 ```
 
 - An exact revision, never a branch and never a tag name: a tag can be
@@ -39,7 +39,7 @@ crate of this repository, is those objects over host files:
   by the same URL and revision as the contract:
 
   ```toml
-  unemu-core-files = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<commit of the release>" }
+  unemu-core-files = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "12a8b61cebf5374173de842cf6673629621204d1" }
   ```
 
 - **Who never links it:** a core library. A core takes the objects the
@@ -88,7 +88,7 @@ For scripted dispatch tests, opt into the companion's independent
 
 ```toml
 [dev-dependencies]
-unemu-core-files = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<commit of the release>", features = ["test-support"] }
+unemu-core-files = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "12a8b61cebf5374173de842cf6673629621204d1", features = ["test-support"] }
 ```
 
 This feature exposes only `ScriptedCommandLine` and `CommandCall`.

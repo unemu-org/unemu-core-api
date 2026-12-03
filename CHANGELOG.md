@@ -5,6 +5,31 @@ or **added**. Every release names the commit a consumer pins
 ([`docs/embedding.md`](docs/embedding.md)); the version rules are in
 [`docs/versioning.md`](docs/versioning.md).
 
+## 0.7.0 — unreleased — contract 0.7
+
+Commit to pin: pending review; this change does not tag or release either package.
+
+- **breaking** CONTRACT is 0.7 and both packages are 0.7.0. Before 1.0,
+  front ends drive only cores stating the same minor. Coordinate exact git
+  pins and literal implements updates, including consumers without commands.
+- **added** Optional, object-safe `unemu_core_files::command::CommandLine` and
+  borrowed `CommandIo` for sharing a core's standalone command implementation
+  with `unemu core <id>`. Native arguments, display prefixes, independent
+  streams, synchronous execution and exact `u8` statuses stay host-side.
+  Help/empty args print usage with status 0; invalid args use 2; execution and
+  stream failures default to 1. Front ends compose providers, validate matching
+  and unique core ids at start-up, and preserve their host policy through typed
+  adapter construction. Core/Machine methods and descriptions are unchanged;
+  provider absence is the default. No host types or dependencies enter the API.
+- **added** Public `unemu_core_files::command::check_command_pairs` validates
+  compiled-in core/provider pairs at start-up, returning Usage for mismatched
+  or duplicate ids. It is available without the test-support feature.
+- **added** The companion's independent opt-in `test-support` feature provides
+  `ScriptedCommandLine` and owned `CommandCall` recordings. Companion tests,
+  conformance rules, an accepted [decision](docs/decisions/0003-core-command-lines.md) and the
+  [0.7 migration guide](docs/migration-0.7.md) cover the interface and coordinated
+  work in unemupc, unemunes, unemu-host and unemu.
+
 ## 0.6.0 — 2026-11-24 — contract 0.6
 
 Commit to pin: `a4ec90098e7ca0bc7ce60b2d20af43f140eb3960`

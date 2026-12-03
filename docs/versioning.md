@@ -1,8 +1,9 @@
 # Versioning
 
-The package version is the contract's: release `0.6.0` is
-`CONTRACT` 0.6, and `MAJOR.MINOR` of every release equals the
+The package version is the contract's: the unreleased `0.7.0` source defines
+`CONTRACT` 0.7, and `MAJOR.MINOR` of every release equals the
 `ContractVersion` it defines. Both workspace packages release together.
+Updating these versions does not itself tag, publish or release either package.
 
 ## Before 1.0
 
@@ -14,6 +15,19 @@ A **minor** release is any change to what a core implements or to what a
 front end may call or read: a method, a field, a variant, or a rule in a
 documentation comment that a core must hold. Public test-support additions
 also belong in a minor.
+
+Contract 0.7 adds an optional command provider in `unemu-core-files`, with no
+changes to `Core` or `Machine` duties. Absence is an omitted provider in the
+front end's composition; presence advertises commands available in that build.
+Pairing ids must match and be unique at start-up; the public 0.7 companion
+function `unemu_core_files::command::check_command_pairs` checks those pairs
+without any feature gate. Native arguments and streams remain in the companion;
+the API keeps no host interfaces or dependencies. The pairing check follows
+ordinary public API version rules. The companion's opt-in `test-support`
+feature contains only `ScriptedCommandLine` and `CommandCall`, under the same
+public API version rules as the API crate's test-support. Before 1.0, even
+consumers omitting commands still coordinate 0.7 pins and implements literals,
+because `drives` requires equal minors.
 
 A **patch** release changes none of that: corrections to documentation,
 tests, compatible implementation fixes (including test-support helpers),
@@ -51,7 +65,7 @@ and run source compatibility/conformance checks. The libretro wrapper remains
 
 ## Packaging at 1.0
 
-0.4 keeps both publish flags false and consumers on exact git revision pins.
+0.7 keeps both publish flags false and consumers on exact git revision pins.
 No publication is part of this release preparation. Before publishing 1.0:
 
 - Update both package versions and CONTRACT together; remove `publish = false`

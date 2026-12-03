@@ -3,12 +3,13 @@
 The documentation comments say what each call must do. This list is what
 they cannot say about a core as a whole. It is the checklist a new core,
 and every change to a core, is reviewed against. It is the list of
-contract 0.4, with additive offline operations for 0.5 and bindings for 0.6.
+contract 0.7, including offline operations from 0.5, bindings from 0.6 and
+optional companion command providers from 0.7.
 
 1. **The dependency.** The crate by the exact revision of a release tag
    ([`embedding.md`](embedding.md)), never a path, a branch or a copy; a
    gitignored patch for local work. `CoreDescription::implements` is a
-   literal, such as `ContractVersion::new(0, 6)`.
+   literal, such as `ContractVersion::new(0, 7)`.
 2. **The description.** A core id, its platforms, their config types and
    options, its notices. A platform that a person can start from a file
    lists its `ContentKind`s with their extensions, and at least one config
@@ -422,3 +423,68 @@ retain baseline behavior; unresolved templates may need compose before validate.
 
 See [migration-0.6.md](migration-0.6.md) and the
 [decision record](decisions/0002-content-bindings.md).
+
+## Optional core command lines (0.7)
+
+The shared host-side interface is `CommandIo`, `CommandLine` and the public
+start-up check `check_command_pairs` in `unemu_core_files::command`. They are
+available without a feature gate. A core library never links the companion
+and no Core/Machine method gains duties. An executable without a provider
+treats commands for that core as absent and retains baseline machine behavior.
+
+1. **Composition and discovery.** The front end pairs providers with its
+   compiled-in cores. Every provider's `core_id()` equals the
+   `CoreDescription::id` of its paired compiled-in core, ids are unique, and
+   any mismatch or duplicate fails at start-up before dispatch. Call the public
+   `unemu_core_files::command::check_command_pairs` over the compiled-in pairs.
+   It takes `&[(&dyn Core, &dyn CommandLine)]` and returns
+   `Result<(), unemu_core_api::Error>` with `ErrorKind::Usage` for mismatched
+   or duplicate paired ids; empty input succeeds. It performs no execution and
+   checks only supplied pairs. Inventory membership, uniqueness of unpaired
+   core ids and contract compatibility are checked separately by the front end.
+   Provider presence advertises commands
+   in this executable; no Core/PlatformDescription marker is required.
+   `core ls` lists only available providers, sorted by core id; an empty list
+   succeeds without execution or content work. Unknown core ids and known
+   cores without commands produce distinct front-end diagnostics and status 2.
+2. **Arguments and usage.** Strip exactly `core` and `<id>`, then forward native
+   `OsString` values in order without converting all arguments to UTF-8. The
+   provider owns further parsing, including `--`; no fall-through to another
+   parser. Usage renders the caller's display prefix directly, for example
+   `unemu core unemupc` or `unemupc`, without global substring replacement.
+   Direct `usage` returns stream errors; its caller handles flushing.
+3. **Help and errors.** Empty args and a sole `--help`/`-h` write usage to output
+   and return 0. Unknown/invalid args write a useful diagnostic and usage to
+   errors and return 2. Neither help nor parsing failure performs content or
+   storage work. This help convention is an intentional PC migration addition;
+   parse status 2 matches the existing standalone behavior. Informational flags
+   such as `--version` identify the core, not the front end.
+4. **Streams and status.** Run synchronously on the calling thread, using only
+   the two borrowed streams. Never obtain global stdout/stderr or exit the
+   process. Results go to output; warnings, stop reports and errors to errors.
+   The provider formats errors once and flushes both streams on every run
+   return. A write/flush failure returns 1, reporting on errors when possible
+   and best effort if errors itself fails. Status 0 means success, 2 invalid
+   invocation, and 1 is the default execution/host failure; documented
+   core-specific execution statuses are allowed. The front end forwards the
+   exact `u8` without printing errors again. No borrowed I/O, parsed commands,
+   machines or locks escape run; normal finish/cleanup duties still apply and
+   persistence is not rolled back by dropping a command.
+5. **Host policy.** Bind typed host services at provider construction. The
+   standalone binary supplies defaults; the front end controls its own content
+   lookup, data/cache roots and stored-image compatibility. No unavailable or
+   refused service falls back to standalone discovery. Keep the loader's
+   core-specific types outside the shared interface and the front-end policy
+   dependencies outside the core's command crate. Existing ContentSource,
+   ContentReader, Storage and binding-fact guarantees remain unchanged.
+6. **Consumer evidence.** Drive providers through `dyn CommandLine`; exercise
+   matching and duplicate ids, absent providers, routing, native path values,
+   independent streams, help without host calls, write/flush failures, exact
+   statuses, standalone/embedded parity and policy denial without fallback.
+   The companion's optional `test-support` supplies only `ScriptedCommandLine`
+   and `CommandCall`, independent of the API test-support feature. Test the
+   production pairing check through its public `command::check_command_pairs`
+   path, including with default features.
+
+The [accepted decision](decisions/0003-core-command-lines.md) and
+[0.7 migration guide](migration-0.7.md) describe the boundary and consumer work.

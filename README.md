@@ -2,7 +2,8 @@
 
 The contract between emulator front ends and emulator cores, as one Rust
 crate with no dependency of any kind, and beside it `unemu-core-files`,
-the contract's storage and content objects over host files.
+the contract's storage and content objects over host files and its optional
+host-side command-line interface.
 
 A **core** emulates one or more platforms. It implements [`Core`]: it
 describes itself as data (which platforms, which features, which options)
@@ -24,9 +25,10 @@ is no operating system.
 
 Cores that implement it: [unemupc](https://github.com/unemu-org/unemupc),
 an IBM PC/AT-class machine, and [unemunes](https://github.com/unemu-org/unemunes),
-an NES, are migrating to contract 0.4; the [migration index](docs/migration-0.4.md)
-lists the coordinated source and pin changes.
-The front end lives in unemupc's repository for now.
+an NES. The [0.7 migration guide](docs/migration-0.7.md) describes the next
+coordinated source and pin changes; it does not claim consumers have migrated.
+The front end is [unemu](https://github.com/unemu-org/unemu), with shared host
+session libraries in [unemu-host](https://github.com/unemu-org/unemu-host).
 
 The normative text is the crate's documentation comments and
 [`CHANGELOG.md`](CHANGELOG.md). Comments that cite `core-contract.md §N`
@@ -36,11 +38,14 @@ core and a front end must do.
 
 ## Depending on it
 
-Pin the commit of a release tag, as an exact revision:
+Pin the commit of a release tag, as an exact revision. Contract 0.7.0 is
+currently unreleased: replace the placeholder below with the full reviewed
+40-hex commit when coordinating the migration. No 0.7 tag or release is
+created by this change; the last release pin is recorded in the changelog.
 
 ```toml
-# The contract between front ends and cores, at the commit of release v0.6.0.
-unemu-core-api = { version = "0.6", git = "https://github.com/unemu-org/unemu-core-api", rev = "a4ec90098e7ca0bc7ce60b2d20af43f140eb3960" }
+# Replace the placeholder before using this dependency.
+unemu-core-api = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<reviewed 40-hex commit>" }
 ```
 
 Never a branch, never a tag name, never a `path` dependency and never a
@@ -63,7 +68,7 @@ in memory. Enable it for a core's or a front end's tests only:
 
 ```toml
 [dev-dependencies]
-unemu-core-api = { version = "0.6", git = "https://github.com/unemu-org/unemu-core-api", rev = "a4ec90098e7ca0bc7ce60b2d20af43f140eb3960", features = ["test-support"] }
+unemu-core-api = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<same reviewed 40-hex commit>", features = ["test-support"] }
 ```
 
 ## Storage and content over host files
@@ -81,8 +86,40 @@ and Windows. It is versioned with the contract and pinned at the same
 revision:
 
 ```toml
-unemu-core-files = { version = "0.6", git = "https://github.com/unemu-org/unemu-core-api", rev = "a4ec90098e7ca0bc7ce60b2d20af43f140eb3960" }
+unemu-core-files = { version = "0.7", git = "https://github.com/unemu-org/unemu-core-api", rev = "<same reviewed 40-hex commit>" }
 ```
+
+## Optional core command lines
+
+Since 0.7, `unemu_core_files::command::{CommandIo, CommandLine}` lets a core's
+host-side command crate share parsing and execution between its standalone
+binary and `unemu core <id> <command>`. The front end pairs a provider with its
+compiled-in core, checks matching and unique core ids at start-up, lists the
+available providers, supplies native arguments and independent output/error
+streams, and forwards the exact `u8` exit status. No provider means absent;
+existing `Core` and `Machine` implementations gain no duties.
+
+Call `unemu_core_files::command::check_command_pairs` at start-up over the
+compiled-in `(core, provider)` pairs. It returns `ErrorKind::Usage` for a
+mismatched or duplicate id; the front end fails start-up on either error.
+This is ordinary public companion API in 0.7 and requires no feature.
+Inventory membership, unpaired core ids and contract versions are checked
+separately by the front end.
+
+The provider binds caller-owned host policy at construction. The standalone
+binary supplies its default host; unemu keeps its content selection, image
+compatibility and data/cache roots. These host types stay out of the API and
+core libraries. Empty args and `--help`/`-h` print usage to output with status
+0; invalid arguments print diagnostics and usage to errors with status 2.
+Execution failures default to 1. Providers flush both streams and return 1
+on write/flush failure, without exiting the process.
+
+For front-end tests, the companion's separate opt-in `test-support` feature
+exposes `ScriptedCommandLine` and `CommandCall`. Enable it only in
+dev-dependencies, using the same reviewed revision; it does not enable the
+API crate's test-support feature. The [decision](docs/decisions/0003-core-command-lines.md)
+and [conformance rules](docs/conformance.md#optional-core-command-lines-07)
+describe provider and composition duties.
 
 - [`docs/versioning.md`](docs/versioning.md): what a version number means
   and when a release breaks.
@@ -90,7 +127,9 @@ unemu-core-files = { version = "0.6", git = "https://github.com/unemu-org/unemu-
   depend on the crate, and why there is only ever one copy in a build.
 - [`docs/conformance.md`](docs/conformance.md): what a core must hold.
 - [`docs/migration-0.4.md`](docs/migration-0.4.md): the consumer migration index.
-- [`docs/migration-0.5.md`](docs/migration-0.5.md): additive offline media and export (unreleased).
+- [`docs/migration-0.5.md`](docs/migration-0.5.md): additive offline media and export.
+- [`docs/migration-0.6.md`](docs/migration-0.6.md): explicit content bindings.
+- [`docs/migration-0.7.md`](docs/migration-0.7.md): optional core command lines (unreleased).
 - [`docs/libretro.md`](docs/libretro.md): the accepted extension plan after 1.0.
 
 ## Building

@@ -17,6 +17,8 @@
 //! - [`FileContent`]: verified content read from a host file.
 //! - [`file_name`] and [`record_name`]: how a record name becomes a file
 //!   name, the same on every host.
+//! - [`command`]: optional, host-bound core command lines (since 0.7), shared
+//!   by a core's standalone binary and the front end's `core <id>` route.
 //!
 //! Who links it: a front end, and a core's own command line, which is a
 //! front end of one core. A core library never does; it takes the objects
@@ -28,6 +30,11 @@
 //! the contract's machine does.
 
 #![forbid(unsafe_code)]
+
+pub mod command;
+
+#[cfg(feature = "test-support")]
+pub mod test_support;
 
 mod content;
 mod host;
